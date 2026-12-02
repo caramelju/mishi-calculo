@@ -1893,11 +1893,6 @@ body.px.integ aside.pad{position:absolute!important}
                 const gapHalf = (toCanvasX(lim.holeX + gap) - toCanvasX(lim.holeX - gap)) / 2;
 
                 if (!state.bridge.solved) {
-                    ctx.fillStyle = "#9f1239";
-                    ctx.font = "700 12px 'JetBrains Mono', monospace";
-                    ctx.textAlign = "right"; ctx.fillText(`Discontinuidad en x = ${lim.holeX}, y = ?`, hx + 8, viewport.padTop + 24);
-                    ctx.font = "700 11px 'JetBrains Mono', monospace"; ctx.fillStyle = "#7c2d12"; ctx.textAlign = "right"; ctx.fillText(`x → ${lim.holeX}⁻`, hx - gapHalf - 8, viewport.padTop + 46); ctx.textAlign = "left"; ctx.fillText(`x → ${lim.holeX}⁺`, hx + gapHalf + 8, viewport.padTop + 46); ctx.textAlign = "center";
-
                     // Mishi sentado esperando justo antes del hueco
                     const waitX = state.bridge.catCrossX;
                     const waitY = lim.fn(waitX);
@@ -1953,7 +1948,6 @@ body.px.integ aside.pad{position:absolute!important}
                     drawWalker(lim);
                 } else {
                     // Línea guía tenue de convergencia al infinito
-                    ctx.fillStyle = "#9f1239"; ctx.font = "700 12px 'JetBrains Mono', monospace"; ctx.textAlign = "right"; ctx.fillText("¿Hacia qué valor se acerca? (x → ∞)", toCanvasX(endX - 0.6), viewport.padTop + 24);
 
                     // Mishi esperando al inicio de la cornisa
                     const waitX = lim.xRange[0];
@@ -3160,9 +3154,9 @@ body.px.integ aside.pad{position:absolute!important}
         // Móvil: el campo de respuesta y el botón quedan fijos al pie de la consola, siempre a la vista
         (function () {
             ["panel-phase-1", "panel-phase-2"].forEach((id) => {
-                const p = $(id), kids = [...p.children]; if (kids.length < 6) return;
+                const p = $(id), kids = [...p.children], from = id === "panel-phase-2" ? 3 : 4; if (kids.length <= from) return;
                 const dock = document.createElement("div"); dock.className = "ansdock"; p.appendChild(dock);
-                kids.slice(4).forEach((k) => dock.appendChild(k));
+                kids.slice(from).forEach((k) => dock.appendChild(k));
             });
         })();
 
