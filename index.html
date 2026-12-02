@@ -163,6 +163,13 @@ body.px main>div:first-child .ctop,body.px main>div:first-child .cbar{width:100%
  .ctext{font-size:9px!important}
 }
 
+/* ===== v5: celular — las configuraciones se abren como recuadro que ocupa el escenario (sin cambiar su tamaño ni mover botones) ===== */
+@media(max-width:700px){
+ #ov-menu #cfg-panel{position:absolute!important;left:8px;right:8px;top:60px;bottom:8px;max-height:none!important;max-width:none!important;overflow:auto!important;z-index:6}
+ #ov-menu #btn-gear{z-index:7}
+ #ov-menu #how-box{max-width:100%!important}
+}
+
 /* ===== v5: modo ABAJO — la respuesta va DESPUÉS de la pregunta (sin barra pegajosa encima del enunciado) ===== */
 body:not(.integ) .ansdock{position:static!important;box-shadow:none!important;background:transparent!important;padding:0!important}
 body:not(.integ) aside.pad{justify-content:flex-start!important;gap:0}
